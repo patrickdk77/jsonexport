@@ -16,7 +16,15 @@ declare class Parser {
      */
     parse(json: any | any[], done: Function, stream: any): any;
     get headers(): any;
-    _checkRows(rows: any): any[];
+    /**
+     * Join each row and append it to `into`.
+     *
+     * Everything that does not change between rows is read once, and padding and gap filling happen
+     * in place. The previous version allocated a `fillGaps` closure and a result array on every call,
+     * and this is called once per input row, so on 200,000 rows that was 400,000 allocations to
+     * produce something the caller immediately copied out of.
+     */
+    _checkRows(rows: any, into: any): void;
     _parseArray(json: any, stream: any): string;
     _parseObject(json: any): string;
 }

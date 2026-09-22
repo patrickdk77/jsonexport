@@ -25,7 +25,13 @@ declare class Handler {
      * @param {Object} obj
      * @returns [{item, value}] result
      */
-    _handleObject(obj: any): any[];
+    _handleObject(obj: any): ({
+        item: string;
+        value: string;
+    } | {
+        item: string;
+        value: number;
+    })[];
     /**
      * Handle all Arrays, merges arrays with primitive types in a single value
      *
