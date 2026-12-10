@@ -1,6 +1,6 @@
 {
   "name": "@patrickdk77/jsonexport",
-  "version": "3.4.3",
+  "version": "3.4.4",
   "description": "Makes easy to convert JSON to CSV",
   "main": "./lib/index.js",
   "module": "./lib/index.mjs",
